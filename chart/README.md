@@ -237,6 +237,7 @@ affected. Upstream fixed this after v1.31.0, in
 | gpu-operator.enabled | bool | `true` | Enable GPU Operator subchart |
 | gpu-operator.nfd.enabled | bool | `false` | Deploy NFD from GPU Operator (disabled, using standalone) |
 | gpu-operator.nfd.nodefeaturerules | bool | `true` | Enable GPU Operator NodeFeatureRules |
+| gpu-operator.operator.tolerations | list | `[{"operator":"Exists"}]` | Tolerations for the GPU Operator Deployment and its hook Jobs |
 | gpuNodeConfig.enabled | bool | `true` | Enable GPU node config DaemonSet |
 | gpuNodeConfig.image | string | `"ubuntu:24.04"` | Container image for the node config DaemonSet |
 | gpuNodeConfig.maxUnavailable | int | `1` | Max unavailable nodes during rolling update |
@@ -245,6 +246,7 @@ affected. Upstream fixed this after v1.31.0, in
 | network-operator.enabled | bool | `true` | Enable Network Operator subchart |
 | network-operator.nfd.enabled | bool | `false` | Deploy NFD from Network Operator (disabled, using standalone) |
 | network-operator.operator.fullnameOverride | string | `"network-operator"` | Override the fullname to avoid including the release name |
+| network-operator.operator.tolerations | list | `[{"operator":"Exists"}]` | Tolerations for the Network Operator Deployment and its hook Jobs |
 | nicClusterPolicy.enabled | bool | `true` | Enable NIC Cluster Policy |
 | nicClusterPolicy.ofedDriver.enabled | bool | `true` | Enable OFED driver |
 | nicClusterPolicy.ofedDriver.env | list | `[{"name":"UNLOAD_STORAGE_MODULES","value":"true"}]` | Environment variables for the driver pod |
@@ -270,11 +272,14 @@ affected. Upstream fixed this after v1.31.0, in
 | nicClusterPolicy.rdmaSharedDevicePlugin.repository | string | `"nvcr.io/nvidia/mellanox"` | Image repository |
 | nicClusterPolicy.rdmaSharedDevicePlugin.useCdi | bool | `true` | Enable Container Device Interface (CDI) for the RDMA shared device plugin |
 | nicClusterPolicy.rdmaSharedDevicePlugin.version | string | `"network-operator-v26.7.1"` | Image version tag |
+| nicClusterPolicy.tolerations | list | `[{"operator":"Exists"}]` | Tolerations for the DaemonSets Network Operator deploys from the NicClusterPolicy (OFED driver, RDMA shared device plugin) |
 | node-feature-discovery.enabled | bool | `true` | Enable Node Feature Discovery subchart |
 | node-feature-discovery.fullnameOverride | string | `"node-feature-discovery"` | Override the fullname to avoid including the release name |
 | node-feature-discovery.gc.enable | bool | `true` | Enable NFD garbage collector |
 | node-feature-discovery.gc.replicaCount | int | `1` | Number of garbage collector replicas |
+| node-feature-discovery.gc.tolerations | list | `[{"operator":"Exists"}]` | Tolerations for the NFD garbage collector |
 | node-feature-discovery.master.config.extraLabelNs | list | `["nvidia.com"]` | Extra label namespaces for NFD master |
+| node-feature-discovery.master.tolerations | list | `[{"operator":"Exists"}]` | Tolerations for NFD master and its post-delete prune Job |
 | node-feature-discovery.priorityClassName | string | `"system-cluster-critical"` | Priority class for NFD pods |
 | node-feature-discovery.worker.config.sources.pci.deviceClassWhitelist | list | `["02","03","0b40","12"]` | PCI device classes to detect |
 | node-feature-discovery.worker.config.sources.pci.deviceLabelFields | list | `["vendor"]` | PCI fields to use as labels |
@@ -292,6 +297,8 @@ affected. Upstream fixed this after v1.31.0, in
 | nvsentinel.global.nicHealthMonitor.enabled | bool | `true` | Monitor InfiniBand and RoCE NIC port state, character devices and error counters from host sysfs. Requires the host's RDMA subsystem in shared netns mode (the kernel default): in exclusive mode DRANET moves each claimed mlx5 device out of the host's view, which this monitor reports as a fatal device disappearance |
 | nvsentinel.global.nodeDrainer.enabled | bool | `false` | Pinned off: drains faulty nodes |
 | nvsentinel.global.priorityClassName | string | `"system-node-critical"` | Priority class for NVSentinel's node DaemonSets |
+| nvsentinel.global.systemNodeTolerations | list | `[{"operator":"Exists"}]` | Tolerations for NVSentinel's Deployments (labeler, kubernetes-object-monitor) |
+| nvsentinel.global.tolerations | list | `[{"operator":"Exists"}]` | Tolerations for NVSentinel's DaemonSets. Restates upstream's default so the choice is explicit |
 | nvsentinel.gpu-health-monitor.dcgmConnectivity.runtimeDebounce.failureThreshold | int | `3` | Consecutive failed DCGM polls before reporting a connectivity failure |
 | nvsentinel.gpu-health-monitor.dcgmConnectivity.startupGate.enabled | bool | `true` | Wait for DCGM before starting, avoiding a false fatal GpuDcgmConnectivityFailure on every boot and DCGM restart |
 | nvsentinel.gpu-health-monitor.dcgmFieldsMonitoring.gpuPowerBrakeMonitoringEnabled | bool | `true` | Report GPUs whose hardware power brake is forcing clocks down |
