@@ -10,9 +10,9 @@ dependencies:
   version: 26.7.1
 - name: dranet
   repository: oci://registry.k8s.io/networking/charts
-  version: v1.5.0
+  version: v1.6.0
 - name: nvsentinel
   repository: oci://ghcr.io/nvidia
   version: v1.31.0
-digest: sha256:2081df80e856015f1ab2800b806f071ad1e1c8af3f4635aa21fdef35a532c178
-generated: "2026-11-12T17:45:53.760011Z"
+digest: sha256:cf1bc581144c7acd83417c034543019e728f3a54acc3c662a710849f48131017
+generated: "2026-12-11T14:48:07.538408Z"

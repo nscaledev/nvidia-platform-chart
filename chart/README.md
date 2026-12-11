@@ -80,7 +80,7 @@ the way plain ConnectX-7 setups are, and there is no standard attribute that exp
 topology yet (tracked in
 [dra-driver-nvidia-gpu#1123](https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu/issues/1123)).
 On that hardware, constrain on `resource.kubernetes.io/numaNode` instead: both the GPU DRA driver
-(v0.5.1) and DRANET (chart v1.5.0) pinned here publish it, so a `matchAttribute` constraint on it
+(v0.5.1) and DRANET (chart v1.6.0) pinned here publish it, so a `matchAttribute` constraint on it
 aligns a GPU claim and a NIC claim to the same NUMA node. This is coarser than PCIe-root alignment —
 any NIC on the GPU's NUMA node matches, not only the topologically closest one. Whole-node claims
 need no constraint at all, since a `ResourceClaimTemplate` that consumes every GPU and every NIC on
@@ -89,6 +89,12 @@ a node has no other claimant to mismatch against.
 Upgrading DRANET from chart v1.4.0 to v1.5.0 adds a host mount for `/var/run/dranet`, where DRANET
 persists pod device configuration. Stop pods that use DRANET-managed devices before upgrading, or
 their state is orphaned inside the old container filesystem.
+
+DRANET v1.6.0 hides a NIC carrying the node's default route only for the IP families in the Node's
+addresses, so on an IPv4-only node a NIC whose only default route is IPv6 is now published as an
+RDMA device. Check `ip -6 route show default` on GPU hosts before upgrading. Its readiness probe
+also fails, and it refuses new claims, while its NRI connection to containerd is down, and it
+declares its metrics port 9177 as a host port.
 
 Switching from the RDMA shared device plugin to DRANET also changes the capacity model: the
 plugin's `rdmaHcaMax` (8 by default) lets multiple pods share one HCA, while DRA allocates each NIC
@@ -208,7 +214,7 @@ affected. Upstream fixed this after v1.31.0, in
 | https://helm.ngc.nvidia.com/nvidia | gpu-operator | v26.7.2 |
 | https://helm.ngc.nvidia.com/nvidia | network-operator | 26.7.1 |
 | oci://ghcr.io/nvidia | nvsentinel | v1.31.0 |
-| oci://registry.k8s.io/networking/charts | dranet | v1.5.0 |
+| oci://registry.k8s.io/networking/charts | dranet | v1.6.0 |
 | oci://registry.k8s.io/nfd/charts | node-feature-discovery | 0.20.1 |
 
 ## Values
