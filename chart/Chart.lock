@@ -13,6 +13,6 @@ dependencies:
   version: v1.6.0
 - name: nvsentinel
   repository: oci://ghcr.io/nvidia
-  version: v1.31.0
-digest: sha256:cf1bc581144c7acd83417c034543019e728f3a54acc3c662a710849f48131017
-generated: "2026-12-11T14:48:07.538408Z"
+  version: v1.35.0
+digest: sha256:d50194b7022f77328b95f94e618745955ff6c45d95049fe7a72fc496760f1f8b
+generated: "2026-12-11T14:49:14.834776Z"

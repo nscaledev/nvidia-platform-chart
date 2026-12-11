@@ -299,7 +299,7 @@ nvsentinel:
     # is explicit
     tolerations:
       - operator: Exists
-    # -- Tolerations for NVSentinel's Deployments (labeler, kubernetes-object-monitor)
+    # -- Tolerations for NVSentinel's Deployments (labeler, nvidia-labeler, kubernetes-object-monitor)
     systemNodeTolerations:
       - operator: Exists
   gpu-health-monitor:

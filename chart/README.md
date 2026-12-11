@@ -188,24 +188,17 @@ Its node DaemonSets run at `system-node-critical` priority, so on a full GPU nod
 tenant pods: enabling NVSentinel, or an upgrade that raises its requests, evicts a tenant pod from
 every GPU node without room, so roll those out in a maintenance window. A non-preempting priority
 class is no fix: the pods that don't fit stay Pending, and without platform-connectors the monitors
-that did start crash-loop, leaving the node unmonitored. They request about 600m CPU / 1Gi per GPU
-node (platform-connectors 200m/512Mi; gpu-health-monitor, syslog-health-monitor, nic-health-monitor
-and metadata-collector 100m/128Mi each). metadata-collector uses host networking and binds node port
-2112. kubernetes-object-monitor adds one 100m/128Mi pod on a GPU node, since it publishes through a
-platform-connectors socket.
+that did start crash-loop, leaving the node unmonitored. They request about 700m CPU / 1.15Gi per
+GPU node (platform-connectors 200m/512Mi; gpu-health-monitor, syslog-health-monitor,
+nic-health-monitor, metadata-collector and pod-device-mapper 100m/128Mi each). metadata-collector
+uses host networking and binds node port 2113. pod-device-mapper reaches the kubelet at the node's
+IP from the pod network, so a host firewall must allow that. kubernetes-object-monitor adds one
+100m/128Mi pod on a GPU node, since it publishes through a platform-connectors socket.
 
 NVSentinel advises keeping kubernetes-object-monitor away from tenant workloads, because its
 credentials can patch any Node and publish health events for any node. Running it on GPU nodes is
 acceptable here: the tenant is the cluster owner and already has cluster-admin, so those credentials
 grant nothing new. platform-connectors, on the same nodes, can already patch every node's status.
-
-If gpu-health-monitor loses its DCGM connection uncleanly (the hostengine hangs or becomes
-unreachable but keeps running), NVSentinel v1.31.0 never reconnects: the node keeps a false
-`GpuDcgmConnectivityFailure` condition and the monitor logs `Error getting DCGM handle: Duplicate key
-passed to function` every poll. Restarting gpu-health-monitor doesn't clear it; restarting the
-node's `nvidia-dcgm-dra` (or `nvidia-dcgm`) pod does. An ordinary monitor or DCGM restart is not
-affected. Upstream fixed this after v1.31.0, in
-[NVIDIA/NVSentinel#2365](https://github.com/NVIDIA/NVSentinel/pull/2365).
 
 ## Requirements
 
@@ -213,7 +206,7 @@ affected. Upstream fixed this after v1.31.0, in
 |------------|------|---------|
 | https://helm.ngc.nvidia.com/nvidia | gpu-operator | v26.7.2 |
 | https://helm.ngc.nvidia.com/nvidia | network-operator | 26.7.1 |
-| oci://ghcr.io/nvidia | nvsentinel | v1.31.0 |
+| oci://ghcr.io/nvidia | nvsentinel | v1.35.0 |
 | oci://registry.k8s.io/networking/charts | dranet | v1.6.0 |
 | oci://registry.k8s.io/nfd/charts | node-feature-discovery | 0.20.1 |
 
@@ -303,7 +296,7 @@ affected. Upstream fixed this after v1.31.0, in
 | nvsentinel.global.nicHealthMonitor.enabled | bool | `true` | Monitor InfiniBand and RoCE NIC port state, character devices and error counters from host sysfs. Requires the host's RDMA subsystem in shared netns mode (the kernel default): in exclusive mode DRANET moves each claimed mlx5 device out of the host's view, which this monitor reports as a fatal device disappearance |
 | nvsentinel.global.nodeDrainer.enabled | bool | `false` | Pinned off: drains faulty nodes |
 | nvsentinel.global.priorityClassName | string | `"system-node-critical"` | Priority class for NVSentinel's node DaemonSets |
-| nvsentinel.global.systemNodeTolerations | list | `[{"operator":"Exists"}]` | Tolerations for NVSentinel's Deployments (labeler, kubernetes-object-monitor) |
+| nvsentinel.global.systemNodeTolerations | list | `[{"operator":"Exists"}]` | Tolerations for NVSentinel's Deployments (labeler, nvidia-labeler, kubernetes-object-monitor) |
 | nvsentinel.global.tolerations | list | `[{"operator":"Exists"}]` | Tolerations for NVSentinel's DaemonSets. Restates upstream's default so the choice is explicit |
 | nvsentinel.gpu-health-monitor.dcgmConnectivity.runtimeDebounce.failureThreshold | int | `3` | Consecutive failed DCGM polls before reporting a connectivity failure |
 | nvsentinel.gpu-health-monitor.dcgmConnectivity.startupGate.enabled | bool | `true` | Wait for DCGM before starting, avoiding a false fatal GpuDcgmConnectivityFailure on every boot and DCGM restart |
