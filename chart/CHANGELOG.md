@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.1](https://github.com/nscaledev/nvidia-platform-chart/compare/nvidia-platform-0.6.0...nvidia-platform-0.6.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **chart:** tolerate every taint in every workload ([d991af7](https://github.com/nscaledev/nvidia-platform-chart/commit/d991af7dadc6ce56f5114408a39bb4dfaf4210ac))
+* **chart:** tolerate every taint in every workload ([fd27872](https://github.com/nscaledev/nvidia-platform-chart/commit/fd27872da125e10f1ec07eb8ac37c8d00837b26c))
+
 ## [0.6.0](https://github.com/nscaledev/nvidia-platform-chart/compare/nvidia-platform-0.5.0...nvidia-platform-0.6.0) (2026-11-24)
 
 
