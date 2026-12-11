@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.2](https://github.com/nscaledev/nvidia-platform-chart/compare/nvidia-platform-0.6.1...nvidia-platform-0.6.2) (2026-12-11)
+
+
+### Dependencies
+
+* **dranet:** upgrade to v1.6.0 ([e513bbc](https://github.com/nscaledev/nvidia-platform-chart/commit/e513bbc2d952a51af91e40070257096c02cc9754))
+* **nvsentinel:** upgrade to v1.35.0 ([e3286e6](https://github.com/nscaledev/nvidia-platform-chart/commit/e3286e623b2d3c37e22abe3e637d315921f91312))
+
 ## [0.6.1](https://github.com/nscaledev/nvidia-platform-chart/compare/nvidia-platform-0.6.0...nvidia-platform-0.6.1) (2026-12-11)
 
 
