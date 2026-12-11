@@ -70,12 +70,10 @@ spec:
     spec:
       serviceAccountName: nvsentinel-namespace-label
       restartPolicy: OnFailure
-      # Only the control-plane taint, as gpu-operator's own hook Job: tolerating every taint would
-      # let this install-gating pod bind to a NotReady or cordoned node and stall the release.
+      # The release waits on this Job, and managed clusters such as NKS have no schedulable
+      # control-plane nodes, so it must run even when every worker is tainted.
       tolerations:
-        - key: node-role.kubernetes.io/control-plane
-          operator: Exists
-          effect: NoSchedule
+        - operator: Exists
       containers:
         - name: kubectl
           image: {{ .Values.nvsentinelNamespaceLabel.image | quote }}

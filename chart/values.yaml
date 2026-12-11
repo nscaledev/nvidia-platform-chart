@@ -11,7 +11,13 @@ node-feature-discovery:
     enable: true
     # -- Number of garbage collector replicas
     replicaCount: 1
+    # -- Tolerations for the NFD garbage collector
+    tolerations:
+      - operator: Exists
   master:
+    # -- Tolerations for NFD master and its post-delete prune Job
+    tolerations:
+      - operator: Exists
     config:
       # -- Extra label namespaces for NFD master
       extraLabelNs:
@@ -37,6 +43,10 @@ node-feature-discovery:
 gpu-operator:
   # -- Enable GPU Operator subchart
   enabled: true
+  operator:
+    # -- Tolerations for the GPU Operator Deployment and its hook Jobs
+    tolerations:
+      - operator: Exists
   nfd:
     # -- Deploy NFD from GPU Operator (disabled, using standalone)
     enabled: false
@@ -101,6 +111,9 @@ network-operator:
   operator:
     # -- Override the fullname to avoid including the release name
     fullnameOverride: network-operator
+    # -- Tolerations for the Network Operator Deployment and its hook Jobs
+    tolerations:
+      - operator: Exists
 
 # GPU node config DaemonSet (IOMMU passthrough + ACS disable)
 gpuNodeConfig:
@@ -121,6 +134,10 @@ gpuNodeConfig:
 nicClusterPolicy:
   # -- Enable NIC Cluster Policy
   enabled: true
+  # -- Tolerations for the DaemonSets Network Operator deploys from the NicClusterPolicy
+  # (OFED driver, RDMA shared device plugin)
+  tolerations:
+    - operator: Exists
   ofedDriver:
     # -- Enable OFED driver
     enabled: true
@@ -278,6 +295,13 @@ nvsentinel:
         endpoint: "nvidia-dcgm-dra,nvidia-dcgm"
     # -- Priority class for NVSentinel's node DaemonSets
     priorityClassName: system-node-critical
+    # -- Tolerations for NVSentinel's DaemonSets. Restates upstream's default so the choice
+    # is explicit
+    tolerations:
+      - operator: Exists
+    # -- Tolerations for NVSentinel's Deployments (labeler, kubernetes-object-monitor)
+    systemNodeTolerations:
+      - operator: Exists
   gpu-health-monitor:
     dcgmConnectivity:
       startupGate:

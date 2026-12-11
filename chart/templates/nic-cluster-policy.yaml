@@ -6,6 +6,7 @@ metadata:
   labels:
     {{- include "nvidia-platform.labels" . | nindent 4 }}
 spec:
+  tolerations: {{ toYaml .Values.nicClusterPolicy.tolerations | nindent 4 }}
   {{- if .Values.nicClusterPolicy.ofedDriver.enabled }}
   ofedDriver: {{ omit .Values.nicClusterPolicy.ofedDriver "enabled" | toYaml | nindent 4 }}
   {{- end }}
